@@ -206,5 +206,12 @@
     "lift": {
       "$value": "1px"
     }
+  },
+  "light": {
+    "$type": "dimension",
+    "$description": "Luz atrás do vidro: quanto a luz pode se deslocar seguindo o ponteiro. Cada cor usa uma fração disso (parallax).",
+    "drift": {
+      "$value": "24px"
+    }
   }
 }

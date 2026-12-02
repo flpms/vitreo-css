@@ -44,6 +44,7 @@
   --vt-focus-offset: 2px;
   --vt-press-depth: 2px;
   --vt-press-lift: 1px;
+  --vt-light-drift: 24px;
   --vt-color-white: #FFFFFF;
   --vt-color-glass-50: #F6F7F6;
   --vt-color-glass-100: #E9ECEB;

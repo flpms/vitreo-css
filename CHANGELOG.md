@@ -4,6 +4,19 @@ Todas as mudanças do Vítreo DS ficam registradas aqui.
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Enquanto o sistema estiver em `0.0.x`, **cada iteração de design gera uma versão patch**.
 
+## [0.0.9] - 2026-12-02
+
+### Adicionado
+- **Luz que acompanha o mouse** (`src/templates/grid/light-drift.js`): no `vt-grid` em modo `light`, as cores do Mondrian andam devagar na direção do ponteiro.
+  - O deslocamento máximo é o novo token `--vt-light-drift` (24px).
+  - Cada cor usa uma fração dele (vermelho 0,55, azul 0,8, amarelo 1), o que dá parallax.
+  - O movimento é amortecido, e um único listener com um único `requestAnimationFrame` serve todos os grids. Grids fora da tela não são atualizados.
+  - A luz fica parada no toque e com `prefers-reduced-motion`.
+
+### Alterado
+- **Tecla de vidro mais baixa:** `--vt-press-depth` cai de 4px para 2px, e a sombra côncava do clique ficou mais curta. O hover continua subindo 1px.
+- Textos da demo e do README atualizados.
+
 ## [0.0.8] - 2026-11-27
 
 ### Adicionado
@@ -113,7 +126,8 @@ Enquanto o sistema estiver em `0.0.x`, **cada iteração de design gera uma vers
 - Três propostas de gutter para o grid: `air`, `light` e `lead`.
 - Página de demonstração.
 
-[0.0.8]: https://github.com/flpms/vitreo-css/compare/b7fa683...feat-treomon
+[0.0.9]: https://github.com/flpms/vitreo-css/compare/7be0067...feat-treomon
+[0.0.8]: https://github.com/flpms/vitreo-css/compare/b7fa683...7be0067
 [0.0.7]: https://github.com/flpms/vitreo-css/compare/b70d09c...b7fa683
 [0.0.6]: https://github.com/flpms/vitreo-css/compare/ef89c3a...b70d09c
 [0.0.5]: https://github.com/flpms/vitreo-css/compare/8241d16...ef89c3a

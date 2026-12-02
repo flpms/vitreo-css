@@ -104,7 +104,7 @@ export const press = selector => unsafeCSS(`
     transform: translateY(calc(var(--vt-press-lift) * -1));
   }
   ${selector}:active {
-    --_depth-shadow: inset 0 2px 3px rgb(0 0 0 / 0.28);
+    --_depth-shadow: inset 0 1px 2px rgb(0 0 0 / 0.24);
     transform: translateY(var(--vt-press-depth));
     transition-duration: var(--vt-motion-duration-press);
   }

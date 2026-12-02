@@ -199,9 +199,9 @@
   },
   "press": {
     "$type": "dimension",
-    "$description": "Tecla de vidro: espessura da peça em repouso e quanto ela sobe no hover. No clique ela desce a espessura inteira.",
+    "$description": "Tecla de vidro: espessura baixa, como vidro assentado no chumbo. No hover sobe um pouco; no clique desce a espessura inteira.",
     "depth": {
-      "$value": "4px"
+      "$value": "2px"
     },
     "lift": {
       "$value": "1px"

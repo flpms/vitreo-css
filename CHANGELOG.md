@@ -4,6 +4,15 @@ Todas as mudanças do Vítreo DS ficam registradas aqui.
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 Enquanto o sistema estiver em `0.0.x`, **cada iteração de design gera uma versão patch**.
 
+## [0.0.10] - 2026-12-18
+
+Primeira release publicada no GitHub.
+
+### Adicionado
+- **GitHub Pages:** o workflow `.github/workflows/pages.yml` publica a demo (`dist/demo`) a cada push na `feat-treomon`, em https://flpms.github.io/vitreo-css/. O build inclui o validador de contraste: se algum par reprovar, nada é publicado.
+- Links da demo, da aplicação de formulário e das releases no README.
+- Processo de release no `CLAUDE.md`.
+
 ## [0.0.9] - 2026-12-02
 
 ### Adicionado
@@ -126,7 +135,8 @@ Enquanto o sistema estiver em `0.0.x`, **cada iteração de design gera uma vers
 - Três propostas de gutter para o grid: `air`, `light` e `lead`.
 - Página de demonstração.
 
-[0.0.9]: https://github.com/flpms/vitreo-css/compare/7be0067...feat-treomon
+[0.0.10]: https://github.com/flpms/vitreo-css/compare/ebdcfd4...v0.0.10
+[0.0.9]: https://github.com/flpms/vitreo-css/compare/7be0067...ebdcfd4
 [0.0.8]: https://github.com/flpms/vitreo-css/compare/b7fa683...7be0067
 [0.0.7]: https://github.com/flpms/vitreo-css/compare/b70d09c...b7fa683
 [0.0.6]: https://github.com/flpms/vitreo-css/compare/ef89c3a...b70d09c

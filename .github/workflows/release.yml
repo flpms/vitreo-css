@@ -1,0 +1,36 @@
+# Cria a release no GitHub quando uma tag vX.Y.Z chega ao repositório.
+# Notas: docs/releases/vX.Y.Z.md (opcional) + a seção da versão no CHANGELOG.md.
+# Anexo: o pacote do npm (npm pack). Versões 0.x saem como pre-release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Notas a partir do CHANGELOG
+        run: node scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > release-notes.md
+      - run: npm pack
+      - name: Cria a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in v0.*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" vitreo-ds-*.tgz \
+            --title "$GITHUB_REF_NAME · Vítreo DS" \
+            --notes-file release-notes.md \
+            --verify-tag $prerelease

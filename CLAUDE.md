@@ -11,7 +11,7 @@ Cada iteração de design ou código pedida pelo usuário é uma versão.
    - faça o commit `chore(release): vx.y.z` com esses arquivos.
 3. **Push** para a branch de trabalho. Nunca reescreva o histórico já enviado: erros são corrigidos com um commit novo.
    - O push na `feat-treomon` publica a demo no GitHub Pages (`.github/workflows/pages.yml`).
-   - Quando o usuário pedir uma release, envie a tag `vx.y.z` no último commit da iteração (`git push origin vx.y.z`). O workflow `release.yml` cria a release com as notas do CHANGELOG; uma introdução opcional vai em `docs/releases/vx.y.z.md`.
+   - Quando o usuário pedir uma release, escreva a introdução em `docs/releases/vx.y.z.md` (a versão do `package.json`) e faça o push. O workflow `release.yml` cria a tag e a release com as notas do CHANGELOG. Sem esse arquivo não sai release. O push de tags é recusado nesta sessão.
 4. A demo lê a versão do `package.json`. Não escreva o número da versão à mão no HTML.
 
 ## Apresentação (demo, protótipos e propostas)

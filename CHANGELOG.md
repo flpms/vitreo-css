@@ -10,7 +10,11 @@ Primeira release publicada no GitHub.
 
 ### Adicionado
 - **GitHub Pages:** o workflow `.github/workflows/pages.yml` publica a demo (`dist/demo`) a cada push na `feat-treomon`, em https://flpms.github.io/vitreo-css/. O build inclui o validador de contraste: se algum par reprovar, nada é publicado.
-- **Release pelo Actions:** o workflow `.github/workflows/release.yml` cria a release quando chega uma tag `vX.Y.Z`. Ele roda o build, monta as notas com `scripts/release-notes.mjs` (introdução em `docs/releases/vX.Y.Z.md` mais a seção do CHANGELOG) e anexa o pacote do `npm pack`. Versões `0.x` saem como pre-release.
+- **Release pelo Actions:** o workflow `.github/workflows/release.yml` cria a tag e a release da versão do `package.json`.
+  - A release é opt-in: só sai quando existe `docs/releases/vX.Y.Z.md` e a release ainda não existe.
+  - Roda no push da `feat-treomon` e também quando uma tag `vX.Y.Z` é enviada à mão.
+  - As notas são montadas por `scripts/release-notes.mjs` (a introdução mais a seção do CHANGELOG), e o pacote do `npm pack` vai anexado.
+  - Versões `0.x` saem como pre-release.
 - Links da demo, da aplicação de formulário e das releases no README.
 - Processo de release no `CLAUDE.md`.
 

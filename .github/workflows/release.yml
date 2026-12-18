@@ -1,36 +1,84 @@
-# Cria a release no GitHub quando uma tag vX.Y.Z chega ao repositório.
-# Notas: docs/releases/vX.Y.Z.md (opcional) + a seção da versão no CHANGELOG.md.
+# Cria a release no GitHub para a versão do package.json.
+#
+# A release é opt-in: só sai quando existe docs/releases/vX.Y.Z.md para a versão
+# atual e a release ainda não existe. Assim cada iteração não vira uma release.
+# Roda no push da feat-treomon (a tag é criada pelo Actions no commit do push) e
+# também quando uma tag vX.Y.Z é enviada à mão.
+#
+# Notas: docs/releases/vX.Y.Z.md + a seção da versão no CHANGELOG.md.
 # Anexo: o pacote do npm (npm pack). Versões 0.x saem como pre-release.
 name: Release
 
 on:
   push:
+    branches: [feat-treomon]
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+
+      - name: Decide se há release a criar
+        id: plan
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          tag="v$version"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ ! -f "docs/releases/$tag.md" ]; then
+            echo "Sem docs/releases/$tag.md: nenhuma release para $tag."
+            echo "create=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "A release $tag já existe."
+            echo "create=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "create=true" >> "$GITHUB_OUTPUT"
+
+      - if: steps.plan.outputs.create == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run build
-      - name: Notas a partir do CHANGELOG
-        run: node scripts/release-notes.mjs "${GITHUB_REF_NAME#v}" > release-notes.md
-      - run: npm pack
-      - name: Cria a release
+
+      - if: steps.plan.outputs.create == 'true'
+        run: npm ci
+
+      - if: steps.plan.outputs.create == 'true'
+        run: npm run build
+
+      - if: steps.plan.outputs.create == 'true'
+        name: Notas a partir do CHANGELOG
+        run: node scripts/release-notes.mjs "${TAG#v}" > release-notes.md
         env:
-          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+
+      - if: steps.plan.outputs.create == 'true'
+        run: npm pack
+
+      - if: steps.plan.outputs.create == 'true'
+        name: Cria a tag e a release
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
         run: |
           prerelease=""
-          case "$GITHUB_REF_NAME" in v0.*) prerelease="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" vitreo-ds-*.tgz \
-            --title "$GITHUB_REF_NAME · Vítreo DS" \
+          case "$TAG" in v0.*) prerelease="--prerelease" ;; esac
+          gh release create "$TAG" vitreo-ds-*.tgz \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG · Vítreo DS" \
             --notes-file release-notes.md \
-            --verify-tag $prerelease
+            $prerelease

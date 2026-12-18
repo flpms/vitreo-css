@@ -10,6 +10,8 @@ Cada iteração de design ou código pedida pelo usuário é uma versão.
    - adicione no topo do `CHANGELOG.md` a seção `## [x.y.z] - AAAA-MM-DD`, com Adicionado / Alterado / Removido / Corrigido e o link de comparação no rodapé;
    - faça o commit `chore(release): vx.y.z` com esses arquivos.
 3. **Push** para a branch de trabalho. Nunca reescreva o histórico já enviado: erros são corrigidos com um commit novo.
+   - O push na `feat-treomon` publica a demo no GitHub Pages (`.github/workflows/pages.yml`).
+   - Quando o usuário pedir uma release, crie a tag `vx.y.z` no commit `chore(release)` e a release no GitHub com as notas do CHANGELOG.
 4. A demo lê a versão do `package.json`. Não escreva o número da versão à mão no HTML.
 
 ## Apresentação (demo, protótipos e propostas)

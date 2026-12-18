@@ -2,6 +2,10 @@
 
 Versão atual em `package.json`; histórico de cada iteração em [`CHANGELOG.md`](CHANGELOG.md).
 
+- **Demo:** https://flpms.github.io/vitreo-css/ (publicada da `feat-treomon` pelo workflow `.github/workflows/pages.yml`)
+- **Aplicação de formulário:** https://flpms.github.io/vitreo-css/formulario.html
+- **Releases:** https://github.com/flpms/vitreo-css/releases
+
 Design system em [Lit](https://lit.dev) inspirado em **vitrais de catedral**, **Metro UI** e **Mondrian**: chumbo fino, vidro translúcido, uma paleta de oito vidros em OKLCH e contraste calculado pela WCAG 2.
 
 ```bash
